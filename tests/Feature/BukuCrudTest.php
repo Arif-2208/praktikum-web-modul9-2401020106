@@ -17,7 +17,7 @@ class BukuCrudTest extends TestCase
     {
         parent::setUp();
         $this->seed(DatabaseSeeder::class);
-        $this->actingAs(User::factory()->create(['name' => 'Mahasiswa Praktikum']));
+        $this->actingAs(User::factory()->create(['name' => 'Mahasiswa Praktikum', 'role' => 'admin']));
     }
 
     public function test_index_menampilkan_dua_buku_seed_dan_kategori(): void
