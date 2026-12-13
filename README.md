@@ -1,59 +1,57 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Aplikasi Katalog Buku Laboratorium (Modul 9 – Modul 15)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Proyek individu **Praktikum Pemrograman Web (INF11197)** — Fakultas Teknik dan Teknologi Kemaritiman.
 
-## About Laravel
+- **Nama**: Arif Himawan Aulady
+- **NIM**: 2401020106
+- **Framework & Bahasa**: Laravel 12, PHP 8.2
+- **Basis Data**: MySQL / MariaDB (`praktikum_web`)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Ringkasan Fitur Terintegrasi
+1. **Skema Relasional & Seeder (Modul 10)**: Tabel `users`, `kategoris`, dan `bukus` (`foreign key` `kategori_id` ke `kategoris.id`), beserta seeder idempoten (`KategoriSeeder` & `BukuSeeder`: `BK001 Dasar PHP` dan `BK002 Belajar Laravel`).
+2. **Autentikasi & Session (Modul 11)**: Penyimpanan kata sandi ter-*hash* (`Hash::make`), login `Auth::attempt` dengan regenerasi ID sesi, logout `POST` ber-token `@csrf` (`invalidate` + `regenerateToken`), dan proteksi `Route::middleware('auth')`.
+3. **Otorisasi Multi-Role & Keamanan Input (Modul 12)**: Peran `admin` dan `pembaca`, `Gate::define('kelola-buku')`, *middleware* `can:kelola-buku` (`403 Forbidden` bagi `pembaca` pada route tulis), direktif Blade `@can`, validasi unik, serta *auto-escaping* `{{ }}`.
+4. **Filter & Integrasi Katalog (Modul 13–14)**: Pencarian judul (`cari`) dan filter kategori (`kategori_id`) melalui `GET /buku` yang divalidasi di `BukuController@index` dan difilter menggunakan Eloquent `when()`.
+5. **UAT, Uji Otomatis, & Kesiapan Rilis (Modul 15)**: Suite pengujian otomatis (`AksesBukuTest`, `FilterKatalogTest`, `MultiRoleAuthzTest`, `AuthSessionTest`, `BukuCrudTest`) serta dokumentasi checklist deployment aman.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+## Cara Menjalankan Aplikasi Secara Lokal
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. Salin berkas konfigurasi contoh dan sesuaikan koneksi MySQL lokal secara privat (jangan unggah `.env` ke repository):
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+2. Buat basis data kosong `praktikum_web` pada MySQL/MariaDB lokal, lalu jalankan migrasi dan seeder:
+   ```bash
+   php artisan migrate
+   php artisan db:seed
+   ```
+3. Siapkan dua akun uji lokal (`admin` dan `pembaca`) melalui `php artisan tinker` menggunakan `Hash::make()` sesuai panduan modul praktikum (kredensial aktif tidak disimpan di dalam repository).
+4. Jalankan server pengembangan lokal:
+   ```bash
+   php artisan serve
+   ```
+   Buka `http://127.0.0.1:8000/login` pada browser.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## Menjalankan Pengujian Otomatis
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+php artisan test --filter=AksesBukuTest
+php artisan test
+```
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Status Deployment & Catatan Keamanan Produksi
+- **Status Saat Ini**: Dijalankan dan didemonstrasikan pada lingkungan lokal (`http://127.0.0.1:8000` dengan `php artisan serve` dan MySQL XAMPP) — **belum dideploy ke hosting publik** (`php artisan serve` hanya untuk pengembangan lokal, bukan layanan produksi).
+- **Checklist Bila Dideploy ke Staging/Produksi**:
+  - Set `APP_ENV=production`, `APP_DEBUG=false`, dan `APP_URL` sesuai domain pada `.env` privat di server.
+  - Arahkan *document root* web server (Nginx/Apache) ke direktori `public/`.
+  - Pastikan direktori `storage/` dan `bootstrap/cache/` memiliki izin tulis bagi web server.
+  - Jalankan `composer install --no-dev --optimize-autoloader`, backup database sebelum `php artisan migrate --force`, dan jalankan `php artisan optimize`.
